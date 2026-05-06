@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النتيجة النهائية</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; padding: 15px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px; width: 100%; max-width: 400px; padding: 40px 30px;
+            text-align: center; color: #0d47a1; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .student-info { font-size: 18px; margin: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 15px; }
+        .grade-circle {
+            width: 120px; height: 120px; border-radius: 50%; background: white;
+            margin: 20px auto; display: flex; align-items: center; justify-content: center;
+            font-size: 35px; font-weight: bold; border: 5px solid rgba(13, 71, 161, 0.2);
+        }
+        .status { font-size: 22px; font-weight: bold; color: green; }
+        .back-btn {
+            margin-top: 25px; display: inline-block; padding: 12px 30px;
+            background: #0d2a4d; color: white; text-decoration: none; border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <h2>نتيجة الطالب</h2>
+        <div class="student-info">الطالب: <strong>{{ name }}</strong></div>
+        <p>الدرجة النهائية في مادة ADO.NET</p>
+        <div class="grade-circle">{{ grade }}</div>
+        <div class="status">الحالة: {{ result }}</div>
+        <a href="/" class="back-btn">رجوع للرئيسية</a>
+    </div>
+</body>
+</html>

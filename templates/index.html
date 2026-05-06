@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة نتائج ADO.NET</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body {
+            /* التدرج اللوني الذي يليق باللوجو */
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* اللوجو في الخلفية (باهت ومنتشر) */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background: url("{{ url_for('static', filename='logo.png') }}") no-repeat center;
+            background-size: contain;
+            opacity: 0.15; /* درجة بهتان اللوجو في الخلفية */
+            z-index: 0;
+        }
+
+        /* الحاوية الزجاجية (الشفافية الحقيقية) */
+        .glass-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.15); /* شفافية بيضاء خفيفة */
+            backdrop-filter: blur(20px); /* تأثير الزجاج المضبب */
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 400px; /* العرض المثالي للهاتف */
+            padding: 40px 30px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* اللوجو الدائري الصغير في الأعلى */
+        .logo-top {
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .logo-top img {
+            width: 90%;
+            height: auto;
+            border-radius: 50%; /* لجعل الصورة نفسها دائرية */
+        }
+
+        h2 { color: #0d47a1; margin-bottom: 10px; font-size: 24px; }
+        .sub-text { color: #1565c0; font-size: 13px; margin-bottom: 30px; opacity: 0.8; }
+
+        /* الحقول الشفافة كما في الصورة */
+        .input-group { position: relative; margin-bottom: 20px; }
+        .input-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5); /* بياض شفاف */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            color: #0d47a1;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #0d47a1;
+        }
+
+        /* الزر الأنيق كما في الصورة */
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0d2a4d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover { background: #1a4b8c; transform: scale(1.03); }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="logo-top">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+
+        <h2>تسجيل الدخول</h2>
+        <div class="sub-text">كشف نتائج ADO.NET | تقنية المعلومات فصل الرابع</div>
+
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <input type="text" name="SeatNumber" placeholder="رقم القيد" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="Password" placeholder="الرقم السري" required>
+            </div>
+            <button type="submit" class="login-btn">إظهار النتيجة</button>
+        </form>
+    </div>
+
+</body>
+</html>

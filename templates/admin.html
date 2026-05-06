@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - النتائج</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 950px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            color: #0d47a1;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h2 { margin: 0; color: #0d47a1; }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.5);
+            outline: none;
+            background: rgba(255,255,255,0.8);
+            min-width: 150px;
+        }
+
+        .btn-add {
+            padding: 12px 25px;
+            background: #0d2a4d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover { background: #1a4b8c; transform: translateY(-2px); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        th { background: rgba(13, 71, 161, 0.1); color: #0d47a1; }
+        
+        .success { color: #006400; font-weight: bold; }
+        .fail { color: #8b0000; font-weight: bold; }
+
+        .btn-delete {
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: rgba(211, 47, 47, 0.1);
+            transition: 0.2s;
+        }
+
+        .btn-delete:hover { background: #d32f2f; color: white; }
+
+        .logout-link {
+            color: #d32f2f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-glass-card">
+        <div class="header-flex">
+            <h2>إدارة بيانات الطلاب</h2>
+            <a href="/logout_admin" class="logout-link">تسجيل الخروج</a>
+        </div>
+        
+        <form action="/add_student" method="POST" class="input-row">
+            <input type="text" name="SeatNumber" placeholder="رقم القيد" required>
+            <input type="text" name="Name" placeholder="الاسم الكامل" required>
+            <input type="number" name="Grade" placeholder="الدرجة" required>
+            <input type="text" name="Password" placeholder="كلمة المرور" required>
+            <button type="submit" class="btn-add">إضافة طالب</button>
+        </form>
+
+        <h3>قائمة الطلاب المسجلين</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم القيد</th>
+                    <th>الاسم</th>
+                    <th>الدرجة</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.SeatNumber }}</td>
+                    <td>{{ s.Name }}</td>
+                    <td>{{ s.Grade }}</td>
+                    <td class="{{ 'success' if s.Grade >= 50 else 'fail' }}">{{ s.Result }}</td>
+                    <td>
+                        <a href="/delete_student/{{ s.SeatNumber }}" 
+                           class="btn-delete" 
+                           onclick="return confirm('هل أنتِ متأكدة من حذف هذا الطالب؟')">حذف</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="footer-links">
+            <a href="/" class="back-btn">← العودة لصفحة الدخول</a>
+        </div>
+    </div>
+
+</body>
+</html>
